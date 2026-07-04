@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlogSphere // Modern Blogging Platform</title>
+  <!-- Google Fonts: Outfit (headings) & Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="#" class="brand" id="brand-logo">
+        <div class="logo-icon"><i class="fa-solid fa-feather-pointed"></i></div>
+        <span>Blog<span>Sphere</span></span>
+      </a>
+      
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="search-input" placeholder="Search posts, topics, authors...">
+      </div>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle dark mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="btn-create-post" class="btn btn-primary">
+          <i class="fa-solid fa-plus"></i> Write Post
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="app-content">
+    
+    <!-- HOME SCREEN -->
+    <section id="home-screen" class="view-screen active">
+      <!-- Hero/Featured Post Banner -->
+      <div id="featured-post-container" class="featured-section">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Categories & Filtering -->
+      <div class="filter-bar">
+        <div class="categories" id="category-pills">
+          <button class="pill active" data-category="all">All</button>
+          <button class="pill" data-category="bookmarked"><i class="fa-regular fa-bookmark"></i> Bookmarked</button>
+          <button class="pill" data-category="technology">Technology</button>
+          <button class="pill" data-category="design">Design</button>
+          <button class="pill" data-category="development">Development</button>
+          <button class="pill" data-category="career">Career</button>
+        </div>
+        <div class="sort-wrapper">
+          <label for="sort-select">Sort by:</label>
+          <select id="sort-select" class="sort-dropdown">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="likes">Most Popular</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Main Blog Grid -->
+      <div class="grid-section">
+        <h2 class="section-title">Latest Articles</h2>
+        <div id="posts-grid" class="posts-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-icon"><i class="fa-regular fa-folder-open"></i></div>
+          <h3>No articles found</h3>
+          <p>We couldn't find any articles matching your search or filter. Try a different query or write a new post!</p>
+          <button id="btn-empty-create" class="btn btn-primary">Write Your First Post</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- POST DETAIL SCREEN -->
+    <section id="detail-screen" class="view-screen hidden">
+      <div class="detail-container">
+        <button id="btn-back" class="btn-back">
+          <i class="fa-solid fa-arrow-left"></i> Back to Feed
+        </button>
+
+        <article class="blog-post-full" id="full-post-content">
+          <!-- Rendered dynamically by detail.js -->
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- WRITE / EDIT POST MODAL -->
+  <div id="editor-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">Create New Article</h2>
+        <button id="btn-close-modal" class="btn-icon modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="post-form" class="post-form">
+        <input type="hidden" id="edit-post-id" value="">
+        
+        <div class="form-group">
+          <label for="post-title">Title</label>
+          <input type="text" id="post-title" required placeholder="Give your article a catchy title...">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="post-category">Category</label>
+            <select id="post-category" required>
+              <option value="technology">Technology</option>
+              <option value="design">Design</option>
+              <option value="development">Development</option>
+              <option value="career">Career</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="post-author">Author Name</label>
+            <input type="text" id="post-author" required placeholder="Your name...">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="post-image">Cover Image URL (Optional)</label>
+          <input type="url" id="post-image" placeholder="https://unsplash.com/... or leave blank for a random stock image">
+        </div>
+
+        <div class="form-group">
+          <label for="post-excerpt">Short Excerpt</label>
+          <textarea id="post-excerpt" required rows="2" maxlength="200" placeholder="A brief 1-2 sentence preview of the article (max 200 chars)..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="post-body">Article Content</label>
+          <textarea id="post-body" required rows="10" placeholder="Write your thoughts here... HTML/Markdown is welcome!"></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-cancel-post" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="btn-save-post" class="btn btn-primary">Publish Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <i class="fa-solid fa-feather-pointed"></i> BlogSphere
+      </div>
+      <p>&copy; 2026 BlogSphere Blogging System. Built with pure HTML, CSS, and JS.</p>
+      <div class="footer-links">
+        <a href="#"><i class="fa-brands fa-github"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+  <script src="editor.js"></script>
+  <script src="detail.js"></script>
+</body>
+</html>
