@@ -1,4 +1,4 @@
-# BlogSphere // Modern Client-Side Blogging Platform
+# BlogSphere 
 
 BlogSphere is a premium, fully responsive, and feature-rich client-side blogging web application. Built entirely with vanilla **HTML5, CSS3, and JavaScript**, it serves as a complete Capstone Project demonstrating advanced UI/UX layouts, state-driven rendering, and browser storage persistence.
 
